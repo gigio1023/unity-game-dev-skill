@@ -1,5 +1,12 @@
 # Install for Codex
 
+For Unity 6+ projects with an approved
+[official plugin](https://github.com/Unity-Technologies/unity-agent-plugin),
+use `using-unity` and the [project safeguards](../docs/project-instructions.md).
+Skip the global fallback below in a shared environment.
+
+## Fallback installation
+
 Install the published repository at user scope with the `skills` CLI:
 
 ```bash

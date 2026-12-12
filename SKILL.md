@@ -1,19 +1,24 @@
 ---
 name: unity-game-dev
 description: >
-  Use when planning, implementing, debugging, or reviewing gameplay in an
-  existing Unity project, including C# under Assets, scenes, prefabs, packages,
-  input, UI, physics, NavMesh, Editor automation, Unity AI/MCP, Sentis,
-  ML-Agents, tests, and performance. Adapts to the project's Unity version and
-  available Editor-control capability. NOT for engine-neutral game design,
-  ordinary non-Unity C#, standalone asset creation, generic ML work, or
-  contributing to the Unity engine source.
+  Fallback for existing pre-Unity 6 projects, or Unity projects where the
+  official using-unity skill is unavailable or disallowed. Use for Unity
+  implementation, debugging or review in those projects. Skip when a Unity 6+
+  project uses the official plugin, for engine-neutral design, ordinary C#
+  or generic ML work.
 ---
 
 # Unity Game Development
 
-Deliver the smallest project-aligned result that satisfies the request. Read at
-most one primary reference for a bounded task unless it genuinely spans domains.
+Read the project's exact Editor version and apply the
+[project safeguards](docs/project-instructions.md) before choosing a route.
+
+- **Unity 6 or newer with an approved, available
+  [Unity plugin](https://github.com/Unity-Technologies/unity-agent-plugin).**
+  Use `using-unity` for domain guidance and Editor connection. Stop this
+  fallback here. Do not run both workflows or install a second provider.
+- **Earlier Editor or unavailable plugin.** Continue below. Read only the
+  reference needed for this task. Preserve existing integrations and packages.
 
 ## Authority Boundary
 
@@ -64,16 +69,14 @@ template, or project as Unity validation.
 
 ### Connected Editor control
 
-Prefer a provider already approved and configured by the project. A project
-already connected through the Assistant package's Unity MCP server can keep
-using it, but Unity deprecated that server from Assistant 2.18. Otherwise, for
-Unity 6.0 or later projects consider the official, still experimental Unity CLI
-before a new community integration. Verify current Unity access requirements and
-project policy before installing or enabling any agentic bridge; do not infer a
-third-party provider's authorization or package-signing status from popularity.
+Use an Editor provider already approved and configured for this project.
+Verify compatibility and current access requirements. An unavailable plugin
+does not authorize enabling a bridge or installing packages.
 
-First verify the connection, project, active scene, play/edit and console state,
-dirty assets, and available capabilities. Name capabilities—inspect hierarchy,
+Match the resolved project path and exact Editor patch to a single instance.
+If no match is certain, continue with static inspection. Leave other instances
+untouched. Check the active scene, Play Mode, console, dirty scenes and assets,
+and available capabilities before changing anything. Name capabilities—inspect hierarchy,
 read components, mutate, save, read logs—not assumed tool names.
 
 For scene or prefab work, inspect, make one bounded mutation, save only intended

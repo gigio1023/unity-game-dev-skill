@@ -1,5 +1,12 @@
 # Install for Claude Code
 
+For Unity 6+ projects with an approved
+[official plugin](https://github.com/Unity-Technologies/unity-agent-plugin),
+use `using-unity` and the [project safeguards](../docs/project-instructions.md).
+Skip the global fallback below in a shared environment.
+
+## Fallback installation
+
 Select Claude Code as the link target with the `skills` CLI:
 
 ```bash

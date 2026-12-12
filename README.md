@@ -1,18 +1,20 @@
 # unity-game-dev
 
-`unity-game-dev` is one cross-harness skill for planning, implementing,
-debugging, and reviewing work in an existing Unity project. It teaches the
-agent to read the project before choosing an API, preserve the project's
-architecture and package choices, and report only the validation it actually
-observed.
+For Unity 6 and later, prefer Unity's
+[official agent plugin](https://github.com/Unity-Technologies/unity-agent-plugin).
+Its `using-unity` skill selects domain instructions and Editor tooling.
+Keep the [three project safeguards](docs/project-instructions.md) in the
+project's instructions so the agent targets the correct Editor, preserves
+unsaved work and reports what actually ran.
 
-The repository root is the installable package. The same portable `SKILL.md` is
-designed for Codex and Claude Code; live Unity Editor control is optional and
-isolated in provider adapters.
+Use this package as a fallback for older projects or when the plugin is
+unavailable or disallowed. Keep only one route active in a project. When
+switching to the plugin, disable the fallback in that project and check for
+shared global installations before removing anything used by older projects.
 
-## Install
+## Fallback installation
 
-Install the skill at user scope with the
+For environments dedicated to the fallback, install at global scope with the
 [`skills` CLI](https://github.com/vercel-labs/skills):
 
 ```bash
@@ -64,7 +66,7 @@ Assistant is an optional, separate installation target—not part of the normal
 Codex or Claude Code setup. See
 [Unity Assistant skills as an optional runtime](references/ai-and-agent-workflows.md#unity-assistant-skills-as-an-optional-runtime).
 
-## What the skill does
+## Fallback behavior
 
 For each task, the skill first establishes the local baseline from
 `ProjectSettings/ProjectVersion.txt`, package manifests and locks, project
@@ -94,9 +96,7 @@ AI concerns that require different workflows:
 - training gameplay agents: ML-Agents' Unity environment, Python trainer, and
   exported inference model.
 
-The skill is version-aware through Unity 6 release lines, including Unity 6.6,
-the current Supported Update release as of 2026-09-23, but never treats “latest”
-as an instruction to upgrade. The target project's exact Editor patch, package
+The target project's exact Editor patch, package
 versions, settings, and supported release line remain authoritative. See
 [version and package checks](references/version-and-package-checks.md) and [AI
 and agent workflows](references/ai-and-agent-workflows.md).
@@ -106,27 +106,17 @@ skill, a standalone asset generator, or guidance for contributing to Unity's
 engine source. It also does not install, authorize, or replace an Editor
 provider.
 
-## Optional Editor providers
+## Existing integrations for fallback projects
 
 The portable core describes capabilities—inspect hierarchy, read components,
 mutate objects, save intended assets, read logs—rather than hard-coding one
 provider's tool names. Use an adapter only when that provider is already
 configured or the user has authorized its setup.
 
-- [Unity CLI](adapters/unity-cli.md) is Unity's official, still experimental
-  replacement for the Assistant package's MCP server. It drives Unity 6.0+
-  Editors through the Unity Pipeline package, either with direct `unity command`
-  and `unity eval` calls or as an MCP server through `unity mcp`. Installing the
-  CLI or the Pipeline package, configuring a client, and installing the CLI's
-  own agent skill each need authorization.
-- [Unity Assistant MCP](adapters/unity-ai-mcp.md) covers projects already
-  connected through the MCP server in `com.unity.ai.assistant`, which Unity
-  deprecated from Assistant 2.18. A direct MCP client starts Unity's relay, and
-  the first connection requires user approval. Discover the live tool surface
-  instead of assuming built-in tool names remain fixed.
-- [Coplay Unity MCP](adapters/coplay-unity-mcp.md) documents the current
-  provider-specific setup, capability discovery, and diagnostic workflow for
-  projects that use Coplay.
+For an existing integration, see the [Unity CLI](adapters/unity-cli.md),
+[Unity Assistant MCP](adapters/unity-ai-mcp.md) or
+[Coplay Unity MCP](adapters/coplay-unity-mcp.md) notes. Verify compatibility
+against the exact project version before using any adapter.
 
 Provider availability does not expand task authority. The agent still inspects
 before mutation, preserves unsaved or unrelated work, saves only intended
@@ -149,7 +139,7 @@ recorded in the [legacy content audit](docs/legacy-content-audit.md).
 
 ## Repository map
 
-- [`SKILL.md`](SKILL.md) — portable task contract and normal execution path
+- [`SKILL.md`](SKILL.md) — fallback workflow for unsupported projects
 - [`references/`](references/) — focused, version-aware Unity decision guidance
 - [`adapters/`](adapters/) — optional Editor-provider and runtime integration
   details
